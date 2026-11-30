@@ -227,7 +227,7 @@ review: [x] claude-opus PASS round 2 (reports/review-S5.md -> T-34, reports/revi
 
 ## S6 orderCancelled (fulfillment failed: void)
 path: FulfillmentFailed > voidPayment[voided | void-failed] > PaymentVoided | PaymentVoidFailed > releaseStock > ... > end orderCancelled
-review: [ ]
+review: [x] claude-opus PASS (reports/review-S6.md)
 
 - [x] T-27 mechanical AFK FulfillmentFailed and OrderConfirmationRejected consumers (both, so the Spring context loads): FulfillmentFailedConsumerService implements IFulfillmentFailedEventV1ConsumerService, OrderConfirmationRejectedConsumerService implements IOrderConfirmationRejectedEventV1ConsumerService (asyncapi.client, service-all 0.2.2), each maps orderId and reason to VoidPaymentInput and calls voidPayment, as PaymentCaptureFailedConsumerService; add app.kafka.topics fulfillment-failed-event-v1 (fulfillment-shipping.fulfillment-failed.event.avro.v1) and order-confirmation-rejected-event-v1 (orders-checkout.order-confirmation-rejected.event.avro.v1) to application.yml
       done: grok grok-4.7

@@ -83,3 +83,4 @@
 - note: catalog-inventory AFK run shares Docker ports 5432/9092/8081/2181: likely cause of the T-27 retry IT flake.
 - S7 base: 217f157
 - T-30 -> claude-sonnet sonnet, clone .zenwave/work/T-30
+- review-S6 PASS (claude-opus). suite surefire 58/58, failsafe 18/18, 323 s. retry IT green (12.6 s): earlier timeout = environment (shared ports), unconfirmed. notes only. S6 [x].
