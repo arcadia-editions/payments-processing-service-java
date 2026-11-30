@@ -2,6 +2,7 @@ package com.arcadiaeditions.payments.processing.infrastructure.kafka;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.arcadiaeditions.fulfillment.shipping.events.avro.FulfillmentFailed;
 import com.arcadiaeditions.fulfillment.shipping.events.avro.FulfillmentScheduled;
 import com.arcadiaeditions.orders.checkout.events.avro.OrderCreated;
 import com.arcadiaeditions.payments.processing.config.DockerComposeInitializer;
@@ -38,6 +39,9 @@ class PlaceOrderFlowCancelledIntegrationTest {
 
     @Value("${app.kafka.topics.fulfillment-scheduled-event-v1.topic}")
     String fulfillmentScheduledTopic;
+
+    @Value("${app.kafka.topics.fulfillment-failed-event-v1.topic}")
+    String fulfillmentFailedTopic;
 
     @Value("${app.kafka.topics.payment-capture-failed-event-v1.topic}")
     String paymentCaptureFailedTopic;
@@ -124,6 +128,36 @@ class PlaceOrderFlowCancelledIntegrationTest {
             assertThat(events.types())
                     .containsExactlyInAnyOrder(
                             PaymentAuthorized.class, PaymentCaptureFailed.class, PaymentVoided.class);
+        }
+    }
+
+    @Test
+    void fulfillmentFailed() {
+        String orderId = "ORD-" + UUID.randomUUID();
+        try (var events = new FlowEvents(kafkaProperties, orderId);
+                var producer = new KafkaProducer<Object, Object>(kafkaProperties.buildProducerProperties())) {
+            producer.send(new ProducerRecord<>(
+                    orderCreatedTopic,
+                    null,
+                    new OrderCreated(orderId, 1, "CUST-098", "c098@example.com", "pm_ok", 25.0, "EUR")));
+            producer.flush();
+            events.await(PaymentAuthorized.class);
+
+            var failed = new FulfillmentFailed(
+                    "FUL-098", orderId, "CUST-098", "carrier_unavailable", "2026-10-14T10:00:00Z");
+            producer.send(new ProducerRecord<>(fulfillmentFailedTopic, null, failed));
+            producer.flush();
+            events.await(PaymentVoided.class);
+            events.quiet(Duration.ofSeconds(3));
+
+            assertThat(events.types()).containsExactlyInAnyOrder(PaymentAuthorized.class, PaymentVoided.class);
+            assertThat(events.first(PaymentVoided.class).getReason().toString()).isEqualTo("carrier_unavailable");
+
+            // redelivered: nothing more
+            producer.send(new ProducerRecord<>(fulfillmentFailedTopic, null, failed));
+            producer.flush();
+            events.quiet(Duration.ofSeconds(5));
+            assertThat(events.types()).containsExactlyInAnyOrder(PaymentAuthorized.class, PaymentVoided.class);
         }
     }
 
