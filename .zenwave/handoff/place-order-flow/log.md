@@ -84,3 +84,4 @@
 - S7 base: 217f157
 - T-30 -> claude-sonnet sonnet, clone .zenwave/work/T-30
 - review-S6 PASS (claude-opus). suite surefire 58/58, failsafe 18/18, 323 s. retry IT green (12.6 s): earlier timeout = environment (shared ports), unconfirmed. notes only. S6 [x].
+- T-30 merged (claude-sonnet sonnet). test-only, no RED, no redelivery check, bite check skipped (docker). verified: IT 2/2. S7 all [x]. review-S7 -> claude-opus, range ae26bdb..638f0fe

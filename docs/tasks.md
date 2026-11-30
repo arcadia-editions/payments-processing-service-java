@@ -247,7 +247,8 @@ path: ... > PaymentAuthorized (after expiry) > confirmOrder[stock-not-held | ord
       > voidPayment > PaymentVoided > releaseStock (no-op) > end orderCancelled
 review: [ ]
 
-- [/] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
+- [x] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
+      done: claude-sonnet sonnet
       model: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:148-164, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:237-252, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:336-345
       test data: fresh orderId per test (as T-26); result shapes C-05 (STOCK_NOT_HELD), C-06 (ORDER_CANCELLED)
       tests: PlaceOrderFlowLateAuthorizationIntegrationTest
