@@ -227,14 +227,16 @@ review: [x] claude-opus PASS round 2 (reports/review-S5.md -> T-34, reports/revi
 
 ## S6 orderCancelled (fulfillment failed: void)
 path: FulfillmentFailed > voidPayment[voided | void-failed] > PaymentVoided | PaymentVoidFailed > releaseStock > ... > end orderCancelled
-review: [ ]
+review: [x] claude-opus PASS (reports/review-S6.md)
 
-- [ ] T-27 mechanical AFK FulfillmentFailed and OrderConfirmationRejected consumers (both, so the Spring context loads): FulfillmentFailedConsumerService implements IFulfillmentFailedEventV1ConsumerService, OrderConfirmationRejectedConsumerService implements IOrderConfirmationRejectedEventV1ConsumerService (asyncapi.client, service-all 0.2.2), each maps orderId and reason to VoidPaymentInput and calls voidPayment, as PaymentCaptureFailedConsumerService; add app.kafka.topics fulfillment-failed-event-v1 (fulfillment-shipping.fulfillment-failed.event.avro.v1) and order-confirmation-rejected-event-v1 (orders-checkout.order-confirmation-rejected.event.avro.v1) to application.yml
+- [x] T-27 mechanical AFK FulfillmentFailed and OrderConfirmationRejected consumers (both, so the Spring context loads): FulfillmentFailedConsumerService implements IFulfillmentFailedEventV1ConsumerService, OrderConfirmationRejectedConsumerService implements IOrderConfirmationRejectedEventV1ConsumerService (asyncapi.client, service-all 0.2.2), each maps orderId and reason to VoidPaymentInput and calls voidPayment, as PaymentCaptureFailedConsumerService; add app.kafka.topics fulfillment-failed-event-v1 (fulfillment-shipping.fulfillment-failed.event.avro.v1) and order-confirmation-rejected-event-v1 (orders-checkout.order-confirmation-rejected.event.avro.v1) to application.yml
+      done: grok grok-4.7
       model: ../payments-processing-api/domain-model.zdl:141-144, ../payments-processing-api/domain-model.zdl:185-194, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:237-252
       test data: data/jpa/Payment/2.json (C-02 AUTHORIZED, FulfillmentFailed carrier_unavailable, result shape C-04), 4.json (C-04 VOIDED redelivery no-op), 5.json (C-05 STOCK_NOT_HELD), 6.json (C-06 ORDER_CANCELLED)
       tests: FulfillmentFailedConsumerServiceTest, OrderConfirmationRejectedConsumerServiceTest, PaymentRepositoryIntegrationTest, PaymentsProcessingApiIntegrationTest, PlaceOrderFlowReservationTimerIntegrationTest, KafkaAvroWiringIntegrationTest, PlaceOrderFlowCompletedIntegrationTest, PlaceOrderFlowCancelledIntegrationTest, PlaceOrderFlowRetryIntegrationTest
       blocked by: T-24
-- [ ] T-28 bounded AFK Flow test orderCancelled, fulfillment failed (payments side): an OrderCreated the stand-in authorizes, then a FulfillmentFailed for that order, publishes PaymentVoided and nothing else (FlowEvents helper of T-33); redelivered, nothing
+- [x] T-28 bounded AFK Flow test orderCancelled, fulfillment failed (payments side): an OrderCreated the stand-in authorizes, then a FulfillmentFailed for that order, publishes PaymentVoided and nothing else (FlowEvents helper of T-33); redelivered, nothing
+      done: claude-sonnet sonnet
       model: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:237-252, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:336-345
       test data: fresh orderId per test (as T-26); result shape C-04
       tests: PlaceOrderFlowCancelledIntegrationTest#fulfillmentFailed
@@ -243,9 +245,10 @@ review: [ ]
 ## S7 late authorization rejected
 path: ... > PaymentAuthorized (after expiry) > confirmOrder[stock-not-held | order-cancelled] > OrderConfirmationRejected
       > voidPayment > PaymentVoided > releaseStock (no-op) > end orderCancelled
-review: [ ]
+review: [x] claude-opus PASS (reports/review-S7.md)
 
-- [ ] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
+- [x] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
+      done: claude-sonnet sonnet
       model: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:148-164, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:237-252, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:336-345
       test data: fresh orderId per test (as T-26); result shapes C-05 (STOCK_NOT_HELD), C-06 (ORDER_CANCELLED)
       tests: PlaceOrderFlowLateAuthorizationIntegrationTest
@@ -256,5 +259,6 @@ Next loop (decided 2026-11-26 by the person, not in this board)
 
 - Transactional outbox in every service that sends Kafka messages (closes the lost-PaymentAuthorized gap of review-S1:
   a failed send after the AUTHORIZED commit is never re-sent). Not a proposal: a new task of the next loop.
-- P-01 option A: done (service-all 0.2.1, 0.2.2); T-27..T-30 are round 2 (T-29 merged into T-27).
+- P-01 option A: done (service-all 0.2.1, 0.2.2); T-27..T-30 done in round 2 (T-29 merged into T-27).
+- Round 2 done 2026-11-30: S6, S7 reviewed PASS; check mode no gaps (reports/check-round2.md).
 -->

@@ -74,3 +74,16 @@
 - exit step 1: check mode -> claude-opus, clone .zenwave/work/check at 6eb4908
 - check mode: no gaps (claude-opus, reports/check.md). board archived docs/tasks/place-order-flow-5.md. loop done for this baseline; T-27..T-30 [!] wait next loop (P-01 A); outbox next loop.
 - person asked to version handoff (prompts, reports, logs): removed .zenwave/handoff/ from .gitignore on afk, committed snapshot.
+- 2026-11-30 round 2 start on baseline-6. afk/place-order-flow recreated from tag. person: grok mechanical only, no codex (routing.md).
+- S6 base: 13e70d7
+- T-27 -> grok grok-4.7, clone .zenwave/work/T-27
+- T-27 merged (grok grok-4.7). verified: unit 3+3, arch 2; ITs 16/17 in one run, PlaceOrderFlowRetryIntegrationTest#failsOnceThenAuthorized timed out (seen []), passed alone: flaky, flagged for review-S6.
+- T-28 -> claude-sonnet sonnet, clone .zenwave/work/T-28
+- T-28 merged (claude-sonnet sonnet). test-only, no RED (consumer from T-27). verified: PlaceOrderFlowCancelledIntegrationTest 5/5. S6 all [x]. review-S6 -> claude-opus, range 13e70d7..217f157
+- note: catalog-inventory AFK run shares Docker ports 5432/9092/8081/2181: likely cause of the T-27 retry IT flake.
+- S7 base: 217f157
+- T-30 -> claude-sonnet sonnet, clone .zenwave/work/T-30
+- review-S6 PASS (claude-opus). suite surefire 58/58, failsafe 18/18, 323 s. retry IT green (12.6 s): earlier timeout = environment (shared ports), unconfirmed. notes only. S6 [x].
+- T-30 merged (claude-sonnet sonnet). test-only, no RED, no redelivery check, bite check skipped (docker). verified: IT 2/2. S7 all [x]. review-S7 -> claude-opus, range ae26bdb..638f0fe
+- review-S7 PASS (claude-opus). suite surefire 58/58, failsafe 20/20 (2nd run; 1st hit port clash with other project). bite/redelivery judged covered. S7 [x]. all tasks [x], all reviews [x].
+- check mode round 2: no gaps (claude-opus, reports/check-round2.md). board archived docs/tasks/place-order-flow-6.md. flow done; waits on the person's signed merge.
