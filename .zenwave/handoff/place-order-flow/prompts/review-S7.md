@@ -1,0 +1,11 @@
+You are the reviewer of slice S7 of the board C:/Users/ivangsa/workspace/arcadia-editions/payments-processing-service-java/.zenwave/work/integration/docs/tasks.md. Work in C:/Users/ivangsa/workspace/arcadia-editions/payments-processing-service-java/.zenwave/work/review-S7, a read-only checkout at 638f0fe.
+Follow the skill zenwave-review-slice: C:/Users/ivangsa/workspace/arcadia-editions/payments-processing-service-java/.claude/skills/zenwave-review-slice/SKILL.md.
+Range: 217f157..638f0fe. Tasks of the slice were implemented by: claude-sonnet (T-30). The range also has orchestrator board / handoff commits. The consumer T-30 exercises (OrderConfirmationRejectedConsumerService, T-27) was reviewed in S6 (reports/review-S6.md, PASS). Judge the code, not their reports.
+Run the full suite once: export JAVA_HOME=~/.sdkman/candidates/java/current; mvn -q verify -Dmaven.test.failure.ignore=true.
+Known and expected at this point: nothing fails. This is the last slice of the flow.
+T-30 is test-only and its worker skipped the redelivery check and the bite check: judge whether the S7 path (zfl 148-164, 237-252, 336-345) is proven on the payments side without them.
+Known and accepted by the person: lost event on a failed Kafka send (outbox in the next loop): not a finding.
+Docker: ports 5432/9092/8081/2181 are fixed and shared with another project's AFK run, which grabs them often. Before the suite, check docker ps and wait until they have been free for 30 s in a row (poll every 10 s). If the suite fails with "Bind for 0.0.0.0:<port> failed", that is the other run: wait again and rerun once; say so. Never stop containers you did not start.
+Standards to check: AGENTS.md, the project rules of C:/Users/ivangsa/workspace/arcadia-editions/payments-processing-service-java/docs/zenwave-sdd-overlay.md, the conventions of the code next to each change.
+This is a demo: report as findings only what is wrong or would break later work, not style preferences.
+Change nothing. Write your report, in the shape of the skill, to C:/Users/ivangsa/workspace/arcadia-editions/payments-processing-service-java/.zenwave/work/integration/.zenwave/handoff/place-order-flow/reports/review-S7.md, and end your final message with it.

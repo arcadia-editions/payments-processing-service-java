@@ -245,7 +245,7 @@ review: [x] claude-opus PASS (reports/review-S6.md)
 ## S7 late authorization rejected
 path: ... > PaymentAuthorized (after expiry) > confirmOrder[stock-not-held | order-cancelled] > OrderConfirmationRejected
       > voidPayment > PaymentVoided > releaseStock (no-op) > end orderCancelled
-review: [ ]
+review: [x] claude-opus PASS (reports/review-S7.md)
 
 - [x] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
       done: claude-sonnet sonnet
