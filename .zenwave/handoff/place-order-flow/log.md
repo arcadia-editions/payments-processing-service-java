@@ -77,3 +77,5 @@
 - 2026-11-30 round 2 start on baseline-6. afk/place-order-flow recreated from tag. person: grok mechanical only, no codex (routing.md).
 - S6 base: 13e70d7
 - T-27 -> grok grok-4.7, clone .zenwave/work/T-27
+- T-27 merged (grok grok-4.7). verified: unit 3+3, arch 2; ITs 16/17 in one run, PlaceOrderFlowRetryIntegrationTest#failsOnceThenAuthorized timed out (seen []), passed alone: flaky, flagged for review-S6.
+- T-28 -> claude-sonnet sonnet, clone .zenwave/work/T-28
