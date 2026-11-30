@@ -79,3 +79,7 @@
 - T-27 -> grok grok-4.7, clone .zenwave/work/T-27
 - T-27 merged (grok grok-4.7). verified: unit 3+3, arch 2; ITs 16/17 in one run, PlaceOrderFlowRetryIntegrationTest#failsOnceThenAuthorized timed out (seen []), passed alone: flaky, flagged for review-S6.
 - T-28 -> claude-sonnet sonnet, clone .zenwave/work/T-28
+- T-28 merged (claude-sonnet sonnet). test-only, no RED (consumer from T-27). verified: PlaceOrderFlowCancelledIntegrationTest 5/5. S6 all [x]. review-S6 -> claude-opus, range 13e70d7..217f157
+- note: catalog-inventory AFK run shares Docker ports 5432/9092/8081/2181: likely cause of the T-27 retry IT flake.
+- S7 base: 217f157
+- T-30 -> claude-sonnet sonnet, clone .zenwave/work/T-30

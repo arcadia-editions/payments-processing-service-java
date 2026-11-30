@@ -235,7 +235,8 @@ review: [ ]
       test data: data/jpa/Payment/2.json (C-02 AUTHORIZED, FulfillmentFailed carrier_unavailable, result shape C-04), 4.json (C-04 VOIDED redelivery no-op), 5.json (C-05 STOCK_NOT_HELD), 6.json (C-06 ORDER_CANCELLED)
       tests: FulfillmentFailedConsumerServiceTest, OrderConfirmationRejectedConsumerServiceTest, PaymentRepositoryIntegrationTest, PaymentsProcessingApiIntegrationTest, PlaceOrderFlowReservationTimerIntegrationTest, KafkaAvroWiringIntegrationTest, PlaceOrderFlowCompletedIntegrationTest, PlaceOrderFlowCancelledIntegrationTest, PlaceOrderFlowRetryIntegrationTest
       blocked by: T-24
-- [/] T-28 bounded AFK Flow test orderCancelled, fulfillment failed (payments side): an OrderCreated the stand-in authorizes, then a FulfillmentFailed for that order, publishes PaymentVoided and nothing else (FlowEvents helper of T-33); redelivered, nothing
+- [x] T-28 bounded AFK Flow test orderCancelled, fulfillment failed (payments side): an OrderCreated the stand-in authorizes, then a FulfillmentFailed for that order, publishes PaymentVoided and nothing else (FlowEvents helper of T-33); redelivered, nothing
+      done: claude-sonnet sonnet
       model: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:237-252, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:336-345
       test data: fresh orderId per test (as T-26); result shape C-04
       tests: PlaceOrderFlowCancelledIntegrationTest#fulfillmentFailed
@@ -246,7 +247,7 @@ path: ... > PaymentAuthorized (after expiry) > confirmOrder[stock-not-held | ord
       > voidPayment > PaymentVoided > releaseStock (no-op) > end orderCancelled
 review: [ ]
 
-- [ ] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
+- [/] T-30 bounded AFK Flow test late authorization (payments side): an OrderCreated the stand-in authorizes, then OrderConfirmationRejected for that order with reason STOCK_NOT_HELD, and in a second test ORDER_CANCELLED, publishes PaymentVoided and nothing else (FlowEvents helper of T-33)
       model: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:148-164, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:237-252, ../arcadia-editions-architecture/business-flows/place-order-flow.zfl:336-345
       test data: fresh orderId per test (as T-26); result shapes C-05 (STOCK_NOT_HELD), C-06 (ORDER_CANCELLED)
       tests: PlaceOrderFlowLateAuthorizationIntegrationTest
