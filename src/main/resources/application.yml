@@ -83,3 +83,7 @@ app:
         topic: orders-checkout.order-created.event.avro.v1
       fulfillment-scheduled-event-v1:
         topic: fulfillment-shipping.fulfillment-scheduled.event.avro.v1
+      fulfillment-failed-event-v1:
+        topic: fulfillment-shipping.fulfillment-failed.event.avro.v1
+      order-confirmation-rejected-event-v1:
+        topic: orders-checkout.order-confirmation-rejected.event.avro.v1
