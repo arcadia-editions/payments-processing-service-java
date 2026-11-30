@@ -86,3 +86,4 @@
 - review-S6 PASS (claude-opus). suite surefire 58/58, failsafe 18/18, 323 s. retry IT green (12.6 s): earlier timeout = environment (shared ports), unconfirmed. notes only. S6 [x].
 - T-30 merged (claude-sonnet sonnet). test-only, no RED, no redelivery check, bite check skipped (docker). verified: IT 2/2. S7 all [x]. review-S7 -> claude-opus, range ae26bdb..638f0fe
 - review-S7 PASS (claude-opus). suite surefire 58/58, failsafe 20/20 (2nd run; 1st hit port clash with other project). bite/redelivery judged covered. S7 [x]. all tasks [x], all reviews [x].
+- check mode round 2: no gaps (claude-opus, reports/check-round2.md). board archived docs/tasks/place-order-flow-6.md. flow done; waits on the person's signed merge.

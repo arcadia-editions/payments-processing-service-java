@@ -259,5 +259,6 @@ Next loop (decided 2026-11-26 by the person, not in this board)
 
 - Transactional outbox in every service that sends Kafka messages (closes the lost-PaymentAuthorized gap of review-S1:
   a failed send after the AUTHORIZED commit is never re-sent). Not a proposal: a new task of the next loop.
-- P-01 option A: done (service-all 0.2.1, 0.2.2); T-27..T-30 are round 2 (T-29 merged into T-27).
+- P-01 option A: done (service-all 0.2.1, 0.2.2); T-27..T-30 done in round 2 (T-29 merged into T-27).
+- Round 2 done 2026-11-30: S6, S7 reviewed PASS; check mode no gaps (reports/check-round2.md).
 -->
