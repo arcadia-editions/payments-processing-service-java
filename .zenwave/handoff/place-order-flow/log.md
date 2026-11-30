@@ -74,3 +74,6 @@
 - exit step 1: check mode -> claude-opus, clone .zenwave/work/check at 6eb4908
 - check mode: no gaps (claude-opus, reports/check.md). board archived docs/tasks/place-order-flow-5.md. loop done for this baseline; T-27..T-30 [!] wait next loop (P-01 A); outbox next loop.
 - person asked to version handoff (prompts, reports, logs): removed .zenwave/handoff/ from .gitignore on afk, committed snapshot.
+- 2026-11-30 round 2 start on baseline-6. afk/place-order-flow recreated from tag. person: grok mechanical only, no codex (routing.md).
+- S6 base: 13e70d7
+- T-27 -> grok grok-4.7, clone .zenwave/work/T-27
