@@ -29,3 +29,9 @@ build/
 
 .vscode/
 .zenwave/work/
+.zenwave/handoff/*/*
+!.zenwave/handoff/*/log.md
+!.zenwave/handoff/*/quota.md
+!.zenwave/handoff/*/prompts/
+!.zenwave/handoff/*/reports/
+!.zenwave/handoff/*/regen-reference-*.patch
